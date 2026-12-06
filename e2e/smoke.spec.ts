@@ -16,18 +16,31 @@ for (const { path, lang } of pages) {
     page,
   }) => {
     // CSP violations and hydration errors both surface as console errors.
+    // Failed requests are checked by URL instead: their console message does
+    // not include it, and the Vercel Analytics scripts only exist on Vercel.
     const errors: string[] = [];
     page.on("console", (msg) => {
-      if (msg.type() === "error") errors.push(msg.text());
+      if (
+        msg.type() === "error" &&
+        !msg.text().startsWith("Failed to load resource") &&
+        !msg.text().includes("/_vercel/")
+      ) {
+        errors.push(msg.text());
+      }
     });
     page.on("pageerror", (err) => errors.push(err.message));
+    page.on("response", (res) => {
+      if (res.status() >= 400 && !res.url().includes("/_vercel/")) {
+        errors.push(`${res.status()} ${res.url()}`);
+      }
+    });
 
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.locator("h1").first()).toBeVisible();
-    // Vercel Analytics scripts only exist on Vercel; ignore their 404s.
-    expect(errors.filter((e) => !e.includes("/_vercel/"))).toEqual([]);
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
   });
 }
 
