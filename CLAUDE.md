@@ -5,14 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # Start dev server (Turbopack is the default in Next 16)
-npm run build      # Production build
-npm run lint       # Check with Biome
-npm run lint:fix   # Auto-fix lint issues
-npm run format     # Format with Biome
+pnpm dev           # Start dev server (Turbopack is the default in Next 16)
+pnpm build         # Production build (also type-checks)
+pnpm test:e2e      # Playwright smoke tests; needs `pnpm build` first
+pnpm lint          # Check with Biome
+pnpm lint:fix      # Auto-fix lint issues
+pnpm format        # Format with Biome
 ```
 
-There are no tests in this project. Husky + lint-staged run `biome check --write` on staged files before each commit; CI (`.github/workflows/ci.yml`) runs lint and build on every push and PR.
+The package manager is **pnpm** (pinned in `package.json` `packageManager`); Node 24 (`.nvmrc`). Husky + lint-staged run `biome check --write` on staged files before each commit; CI (`.github/workflows/ci.yml`) runs lint, build and the smoke tests on every push and PR. Dependabot opens grouped weekly dependency PRs.
+
+The only tests are the smoke tests in `e2e/`: every page renders in the right language without console errors (this catches CSP breaks), the `/en` and `/contact` redirects, security headers, 404s and preview images. Update them when routes or redirects change.
 
 ## Architecture
 
@@ -24,7 +27,7 @@ The app uses `next-intl` with two locales: `en` (default) and `fr`. English is s
 
 - Routing config: [src/i18n/routing.ts](src/i18n/routing.ts)
 - Translation files: [messages/en.json](messages/en.json) and [messages/fr.json](messages/fr.json)
-- All user-facing strings must have entries in both locale files
+- All user-facing strings must have entries in both locale files. Keys are type-checked against `en.json` ([src/i18n/types.d.ts](src/i18n/types.d.ts)), and [src/i18n/messages-parity.ts](src/i18n/messages-parity.ts) fails the build if `en.json` and `fr.json` keys differ
 
 ### Data Layer
 

@@ -40,7 +40,8 @@ Check out the live version: [https://nitroc.xyz](https://nitroc.xyz)
 
 Ensure you have the following installed:
 
-- Node.js
+- Node.js 24 (see `.nvmrc`)
+- pnpm 10 (`corepack enable` picks the version pinned in `package.json`)
 - Git
 
 #### Setup
@@ -60,7 +61,7 @@ cd Zeus
 3. Install the required dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 ## 🚀 Usage
@@ -68,19 +69,25 @@ npm install
 To run the development server:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 To build for production:
 
 ```bash
-npm run build
+pnpm build
 ```
 
 To start the production server:
 
 ```bash
-npm start
+pnpm start
+```
+
+To run the smoke tests (against a production build):
+
+```bash
+pnpm build && pnpm test:e2e
 ```
 
 ## 📁 Project Structure
