@@ -1,7 +1,7 @@
-import type { ExperienceData } from "@/types";
+import type { Experience } from "@/types";
 
 export interface ExperienceListProps {
-  experiences: ExperienceData[];
+  experiences: Experience[];
   locale: string;
   presentLabel: string;
 }

@@ -31,7 +31,9 @@ The app uses `next-intl` with two locales: `en` (default) and `fr`. English is s
 
 ### Data Layer
 
-Content (projects, skills, experiences, uses) lives in [src/data/static-data.ts](src/data/static-data.ts) as typed arrays (`projects`, `skillCategories`, `experiences`, `usesSections`). Each translatable field exists twice, suffixed `En` and `Fr` (`nameEn`/`nameFr`). Pages read the data through the async getters in [src/lib/data.ts](src/lib/data.ts) and pick the locale's field with `createTranslator(locale)` from [src/utils/translate.ts](src/utils/translate.ts).
+Content lives in [src/content/](src/content/): one file per project in `projects/` (order set in `projects/index.ts`), plus `skills.ts`, `experiences.ts` and `uses.ts`. Every object that carries text is `Localized<Shared, Text>` (see [src/types/index.ts](src/types/index.ts)): shared fields at the top, then `en: {...}` and `fr: {...}` blocks of the same type, so a missing French field fails the build. Nested text (a project's `god`, `techStack` items, uses items) follows the same rule.
+
+Pages read content only through the getters in [src/lib/data.ts](src/lib/data.ts) (`getProjects(locale)`, `getProject(id, locale)`, `getSkills`, `getExperiences`, `getUses`), which return it already resolved for the locale via `localize()` ([src/lib/localize.ts](src/lib/localize.ts)). Components read plain fields (`project.name`, `god.why`) and never pick a language themselves. A project's `content` field holds an optional Markdown case study.
 
 UI strings (not content) go in `messages/en.json` and `messages/fr.json`.
 

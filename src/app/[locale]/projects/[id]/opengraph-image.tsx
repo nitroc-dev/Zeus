@@ -1,6 +1,5 @@
-import { getProjectById } from "@/lib/data";
+import { getProject } from "@/lib/data";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOg } from "@/lib/og";
-import { createTranslator } from "@/utils/translate";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
@@ -12,15 +11,10 @@ export default async function Image({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
-  const project = await getProjectById(id);
-  const tr = createTranslator(locale);
-  const name = project ? (tr(project, "name") ?? project.nameEn) : "Project";
-  const description = project
-    ? (tr(project, "description") ?? project.descriptionEn)
-    : "";
+  const project = await getProject(id, locale);
   return renderOg({
-    title: name,
-    subtitle: description,
+    title: project?.name ?? "Project",
+    subtitle: project?.description ?? "",
     god: project?.god
       ? { id: project.god.id, greek: project.god.greek }
       : undefined,

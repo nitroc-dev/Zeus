@@ -1,16 +1,18 @@
 import type { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
 
 /** Translator scoped to the `projects` messages namespace. */
 export type ProjectsTranslator = Awaited<
   ReturnType<typeof getTranslations<"projects">>
 >;
 
-export interface TechStackItem {
-  name: string;
-  reasonEn: string;
-  reasonFr: string;
-}
+export type Locale = "en" | "fr";
+
+/**
+ * Content source shape: fields shared by every locale, plus one block of text
+ * per locale. Both blocks have the same type, so a missing French field fails
+ * the build. `localize()` in src/lib/localize.ts flattens it for one locale.
+ */
+export type Localized<Shared, Text> = Shared & { en: Text; fr: Text };
 
 export interface LighthouseRun {
   performance: number;
@@ -36,86 +38,104 @@ export interface LighthouseReport {
 
 export type GodId = "zeus" | "helios" | "selene" | "iris";
 
-export interface ProjectGod {
+// ── Projects ────────────────────────────────────────────────────────────────
+
+interface ProjectGodShared {
   id: GodId;
   greek: string;
-  domainEn: string;
-  domainFr: string;
-  whyEn: string;
-  whyFr: string;
 }
 
-export interface Project {
+interface ProjectGodText {
+  domain: string;
+  why: string;
+}
+
+interface TechStackText {
+  reason: string;
+}
+
+interface ProjectShared {
   id: string;
-  nameEn: string;
-  nameFr: string;
-  descriptionEn: string;
-  descriptionFr: string;
-  longDescriptionEn?: string;
-  longDescriptionFr?: string;
-  problemEn?: string;
-  problemFr?: string;
-  goalEn?: string;
-  goalFr?: string;
-  contentEn?: string;
-  contentFr?: string;
-  imageUrl?: string;
-  god?: ProjectGod;
-  repositoryUrl?: string;
-  websiteUrl?: string;
-  tags?: string[];
-  techStack?: TechStackItem[];
-  highlights?: string[];
-  highlightsFr?: string[];
+  god?: Localized<ProjectGodShared, ProjectGodText>;
   year?: string;
   status?: "live" | "in_progress" | "archived";
   role?: string;
   isFeatured: boolean;
-  lighthouse?: LighthouseReport;
-  timeline?: string;
-  timelineFr?: string;
   version?: string;
   category?: string;
+  websiteUrl?: string;
+  repositoryUrl?: string;
+  imageUrl?: string;
+  tags?: string[];
+  techStack?: Localized<{ name: string }, TechStackText>[];
+  lighthouse?: LighthouseReport;
+}
+
+interface ProjectText {
+  name: string;
+  description: string;
+  longDescription?: string;
+  problem?: string;
+  goal?: string;
+  /** Long-form case study, in Markdown. */
+  content?: string;
+  highlights?: string[];
+  timeline?: string;
   seoTitle?: string;
   seoDescription?: string;
 }
 
-export interface SkillCategoryData {
+export type ProjectSource = Localized<ProjectShared, ProjectText>;
+
+export type ProjectGod = ProjectGodShared & ProjectGodText;
+export type TechStackItem = { name: string } & TechStackText;
+export type Project = Omit<ProjectShared, "god" | "techStack"> &
+  ProjectText & { god?: ProjectGod; techStack?: TechStackItem[] };
+
+// ── About page ──────────────────────────────────────────────────────────────
+
+interface SkillCategoryShared {
   id: string;
-  icon?: ReactNode;
-  labelEn: string;
-  labelFr: string;
   technologies: string[];
 }
 
-export interface UseItemData {
-  name: string;
-  /** French name, only where the English one is a description, not a product name. */
-  nameFr?: string;
-  sub: string;
-  subFr: string;
-  whyEn: string;
-  whyFr: string;
-}
+export type SkillCategorySource = Localized<
+  SkillCategoryShared,
+  { label: string }
+>;
+export type SkillCategory = SkillCategoryShared & { label: string };
 
-export interface UseSectionData {
+interface ExperienceShared {
   id: string;
-  titleEn: string;
-  titleFr: string;
-  items: UseItemData[];
-}
-
-export interface ExperienceData {
-  id: string;
-  nameEn: string;
-  nameFr: string;
   companyName: string;
-  descriptionEn: string;
-  descriptionFr: string;
-  startDate: string;
-  endDate?: string;
-  locationEn: string;
-  locationFr: string;
   experienceType: "work" | "education" | "internship";
+  /** ISO date. */
+  startDate: string;
+  /** ISO date; absent while ongoing. */
+  endDate?: string;
   websiteUrl?: string;
 }
+
+interface ExperienceText {
+  name: string;
+  description: string;
+  location: string;
+}
+
+export type ExperienceSource = Localized<ExperienceShared, ExperienceText>;
+export type Experience = ExperienceShared & ExperienceText;
+
+// ── Uses page ───────────────────────────────────────────────────────────────
+
+export interface UseItem {
+  /** Product name; translated only where it is a description. */
+  name: string;
+  sub: string;
+  why: string;
+}
+
+export type UseSectionSource = Localized<
+  { id: string; items: Localized<object, UseItem>[] },
+  { title: string }
+>;
+export type UseSection = { id: string; title: string; items: UseItem[] };

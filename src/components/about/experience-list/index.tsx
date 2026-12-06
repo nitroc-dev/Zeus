@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { formatWhen } from "@/utils/date";
-import { createTranslator } from "@/utils/translate";
 import type { ExperienceListProps } from "./props";
 
 export function ExperienceList({
@@ -8,7 +7,6 @@ export function ExperienceList({
   locale,
   presentLabel,
 }: ExperienceListProps) {
-  const tr = createTranslator(locale);
   return (
     <ol className="m-0 p-0 list-none">
       {experiences.map((exp) => (
@@ -28,7 +26,7 @@ export function ExperienceList({
               className="font-semibold text-[length:var(--fs-4)] mb-1.5"
               style={{ color: "var(--text-p-0)" }}
             >
-              {tr(exp, "name") ?? exp.nameEn},{" "}
+              {exp.name},{" "}
               {exp.websiteUrl ? (
                 <Link
                   href={exp.websiteUrl}
@@ -52,7 +50,7 @@ export function ExperienceList({
               className="text-[length:var(--fs-3)] leading-relaxed m-0 max-w-[70ch]"
               style={{ color: "var(--text-p-2)" }}
             >
-              {tr(exp, "description") ?? exp.descriptionEn}
+              {exp.description}
             </p>
           </div>
         </li>

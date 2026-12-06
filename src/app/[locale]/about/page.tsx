@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ExperienceList } from "@/components/about/experience-list";
 import { ProfileHero } from "@/components/about/profile-hero";
-import { getExperiencesData, getSkillsData } from "@/lib/data";
+import { getExperiences, getSkills } from "@/lib/data";
 import { buildAlternates, siteUrl } from "@/lib/seo";
-import { createTranslator } from "@/utils/translate";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -31,14 +30,13 @@ export async function generateMetadata({
 }
 
 export default async function AboutPage({ params }: PageProps) {
-  setRequestLocale((await params).locale);
-  const [{ locale }, t, experiences, skillCategories] = await Promise.all([
-    params,
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [t, experiences, skillCategories] = await Promise.all([
     getTranslations("about"),
-    getExperiencesData(),
-    getSkillsData(),
+    getExperiences(locale),
+    getSkills(locale),
   ]);
-  const tr = createTranslator(locale);
 
   const sortedExperiences = experiences.toSorted(
     (a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime(),
@@ -105,7 +103,7 @@ export default async function AboutPage({ params }: PageProps) {
                     className="text-[length:var(--fs-2)] pt-0.5"
                     style={{ color: "var(--text-p-2)" }}
                   >
-                    {tr(category, "label") ?? category.labelEn}
+                    {category.label}
                   </dt>
                   <dd
                     className="m-0 text-[length:var(--fs-3)]"

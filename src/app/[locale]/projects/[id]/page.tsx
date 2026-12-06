@@ -12,9 +12,8 @@ import { ProjectNextNav } from "@/components/project-detail/project-next-nav";
 import { ProjectStack } from "@/components/project-detail/project-stack";
 import { Section } from "@/components/project-detail/section";
 import { Link } from "@/i18n/navigation";
-import { getProjectById, getProjectIds, getProjectsData } from "@/lib/data";
+import { getProject, getProjectIds, getProjects } from "@/lib/data";
 import { buildAlternates, siteUrl } from "@/lib/seo";
-import { createTranslator } from "@/utils/translate";
 
 interface PageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -35,11 +34,9 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { locale, id } = await params;
-  const project = await getProjectById(id);
+  const project = await getProject(id, locale);
   if (!project) return {};
-  const tr = createTranslator(locale);
-  const name = tr(project, "name") ?? project.nameEn;
-  const description = tr(project, "description") ?? project.descriptionEn;
+  const { name, description } = project;
   const tMeta = await getTranslations({ locale, namespace: "metadata" });
   const title = project.seoTitle ?? tMeta("projectTitle", { name });
   const desc = project.seoDescription ?? description;
@@ -57,29 +54,25 @@ export async function generateMetadata({
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
-  setRequestLocale((await params).locale);
-  const [{ locale, id }, t] = await Promise.all([
-    params,
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const [t, project, allProjects] = await Promise.all([
     getTranslations("projects"),
-  ]);
-  // react-doctor-disable-next-line react-doctor/server-sequential-independent-await
-  const [project, allProjects] = await Promise.all([
-    getProjectById(id),
-    getProjectsData(),
+    getProject(id, locale),
+    getProjects(locale),
   ]);
 
   if (!project) notFound();
 
-  const tr = createTranslator(locale);
-  const name = tr(project, "name") ?? project.nameEn;
-  const description = tr(project, "description") ?? project.descriptionEn;
-  const longDescription =
-    tr(project, "longDescription") ?? project.longDescriptionEn;
-  const content = tr(project, "content");
-  const problem = tr(project, "problem") ?? project.problemEn;
-  const goal = tr(project, "goal") ?? project.goalEn;
-  const highlights =
-    (locale === "fr" ? project.highlightsFr : undefined) ?? project.highlights;
+  const {
+    name,
+    description,
+    longDescription,
+    content,
+    problem,
+    goal,
+    highlights,
+  } = project;
 
   const statusColor = project.status ? STATUS_COLORS[project.status] : null;
   const statusLabels: Record<string, string> = {
@@ -91,7 +84,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   const featured = allProjects.filter((p) => p.isFeatured);
   const currentIdx = featured.findIndex((p) => p.id === id);
-  const nextRaw =
+  const nextProject =
     featured.length > 1 ? featured[(currentIdx + 1) % featured.length] : null;
 
   const stackItems = project.techStack ?? [];
@@ -136,11 +129,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <ProjectHero
             project={project}
-            name={name}
-            description={description}
             statusColor={statusColor}
             statusLabel={statusLabel}
-            locale={locale}
             t={t}
           />
 
@@ -163,9 +153,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           )}
 
-          {project.god && (
-            <ProjectName god={project.god} name={name} locale={locale} t={t} />
-          )}
+          {project.god && <ProjectName god={project.god} name={name} t={t} />}
 
           {(longDescription ?? description) && (
             <Section title={t("contextTitle")}>
@@ -185,7 +173,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
 
           {stackItems.length > 0 && (
-            <ProjectStack stackItems={stackItems} locale={locale} t={t} />
+            <ProjectStack stackItems={stackItems} t={t} />
           )}
 
           {project.lighthouse && (
@@ -206,7 +194,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <ProjectFeatures highlights={highlights} t={t} />
           )}
 
-          <ProjectNextNav nextRaw={nextRaw} tr={tr} t={t} />
+          <ProjectNextNav next={nextProject} t={t} />
         </div>
       </main>
     </>
