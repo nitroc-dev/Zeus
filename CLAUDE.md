@@ -71,7 +71,7 @@ Rules:
 
 ### Styling
 
-The site uses the **Personal Design System** (same as Helios). Tokens live in `src/styles/ds/` (copied from Helios `src/styles/ds/`; update them there first, then copy). `src/styles/ds/components.css` holds only the `ds-btn` and `ds-tag` rules.
+The site has its own design system, independent of other projects: edit it directly here. Tokens live in `src/styles/ds/`; `src/styles/ds/components.css` holds only the `ds-btn` and `ds-tag` rules.
 
 - Colours: use DS semantic tokens (`--bg`, `--surface-*`, `--text-1..3`, `--line*`, `--accent*`, `--ok/--warn`). The older `--navy-*`, `--text-p-*` and `--portfolio-*` names in `globals.css` are aliases of them.
 - Type: sizes come from `--fs-1..6` only (`text-[length:var(--fs-3)]`); page titles are the one deliberate exception. Inter + JetBrains Mono via `next/font`.
