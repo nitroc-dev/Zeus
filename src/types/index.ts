@@ -1,4 +1,10 @@
+import type { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+
+/** Translator scoped to the `projects` messages namespace. */
+export type ProjectsTranslator = Awaited<
+  ReturnType<typeof getTranslations<"projects">>
+>;
 
 export interface TechStackItem {
   name: string;

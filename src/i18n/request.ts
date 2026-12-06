@@ -1,23 +1,17 @@
+import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = await requestLocale;
-
-  // Ensure that a valid locale is used
-  if (!locale || !["en", "fr"].includes(locale)) {
-    locale = "en";
-  }
-
-  const loaders: Record<
-    string,
-    () => Promise<{ default: Record<string, unknown> }>
-  > = {
-    en: () => import("../../messages/en.json"),
-    fr: () => import("../../messages/fr.json"),
-  };
+  const requested = await requestLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
 
   return {
     locale,
-    messages: (await loaders[locale]()).default,
+    // Fixed zone so server and client format dates identically.
+    timeZone: "Europe/Brussels",
+    messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

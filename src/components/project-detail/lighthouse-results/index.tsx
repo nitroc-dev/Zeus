@@ -4,8 +4,9 @@ import type { LighthouseResultsProps } from "./props";
 
 type ScoreKey = "performance" | "accessibility" | "bestPractices" | "seo";
 type MetricKey = "fcp" | "lcp" | "tbt" | "cls" | "si";
+type LabelKey = Parameters<LighthouseResultsProps["t"]>[0];
 
-const SCORES: { key: ScoreKey; label: string }[] = [
+const SCORES: { key: ScoreKey; label: LabelKey }[] = [
   { key: "performance", label: "perfScorePerformance" },
   { key: "accessibility", label: "perfScoreAccessibility" },
   { key: "bestPractices", label: "perfScoreBestPractices" },
@@ -13,7 +14,7 @@ const SCORES: { key: ScoreKey; label: string }[] = [
 ];
 
 // Lighthouse's own "good" thresholds; a value above it is flagged.
-const METRICS: { key: MetricKey; label: string; good: number }[] = [
+const METRICS: { key: MetricKey; label: LabelKey; good: number }[] = [
   { key: "fcp", label: "perfFcp", good: 1.8 },
   { key: "lcp", label: "perfLcp", good: 2.5 },
   { key: "tbt", label: "perfTbt", good: 200 },
