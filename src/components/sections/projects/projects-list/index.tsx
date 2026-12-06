@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { GodEmblem } from "@/components/god-emblem";
-import { getProjectsData } from "@/lib/data";
+import { getProjects } from "@/lib/data";
 import { localePath } from "@/lib/seo";
-import { createTranslator } from "@/utils/translate";
 import type { ProjectsListProps } from "./props";
 
 export async function ProjectsList({
   locale,
   featuredOnly = false,
 }: ProjectsListProps) {
-  const tr = createTranslator(locale);
   const [all, t] = await Promise.all([
-    getProjectsData(),
+    getProjects(locale),
     getTranslations({ locale, namespace: "projects" }),
   ]);
   const projects = all.filter((p) => !featuredOnly || p.isFeatured);
@@ -20,8 +18,6 @@ export async function ProjectsList({
   return (
     <div style={{ borderTop: "1px solid var(--line)" }}>
       {projects.map((project) => {
-        const name = tr(project, "name") ?? project.nameEn;
-        const description = tr(project, "description") ?? project.descriptionEn;
         const inProgress = project.status === "in_progress";
         return (
           <Link
@@ -43,7 +39,7 @@ export async function ProjectsList({
                   className="m-0 text-[length:var(--fs-4)] font-semibold tracking-[var(--tracking-title)] leading-tight underline-offset-4 decoration-1 group-hover:underline"
                   style={{ color: "var(--text-1)" }}
                 >
-                  {name}
+                  {project.name}
                 </h3>
                 {project.god && (
                   <span
@@ -59,7 +55,7 @@ export async function ProjectsList({
                 className="m-0 text-[length:var(--fs-3)] leading-relaxed"
                 style={{ color: "var(--text-3)" }}
               >
-                {description}
+                {project.description}
               </p>
               {project.tags && project.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">

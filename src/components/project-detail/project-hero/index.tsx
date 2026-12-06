@@ -5,11 +5,8 @@ import type { ProjectHeroProps } from "./props";
 
 export function ProjectHero({
   project,
-  name,
-  description,
   statusColor,
   statusLabel,
-  locale,
   t,
 }: ProjectHeroProps) {
   const isThisSite = project.websiteUrl?.includes("nitroc.xyz");
@@ -30,7 +27,7 @@ export function ProjectHero({
           className="text-[clamp(48px,6vw,72px)] leading-[1] font-semibold tracking-[var(--tracking-metric)] mb-2"
           style={{ color: "var(--text-p-0)" }}
         >
-          {name}
+          {project.name}
         </h1>
         {project.god && (
           <p
@@ -46,7 +43,7 @@ export function ProjectHero({
           className="text-[length:var(--fs-4)] leading-[1.5] mb-7 max-w-[56ch]"
           style={{ color: "var(--text-p-1)" }}
         >
-          {description}
+          {project.description}
         </p>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[length:var(--fs-2)]">
@@ -102,13 +99,7 @@ export function ProjectHero({
           <SidebarRow label={t("detailRole")} value={project.role} />
         )}
         {project.timeline && (
-          <SidebarRow
-            label={t("detailTimeline")}
-            value={
-              (locale === "fr" ? project.timelineFr : undefined) ??
-              project.timeline
-            }
-          />
+          <SidebarRow label={t("detailTimeline")} value={project.timeline} />
         )}
         {project.version && (
           <SidebarRow label={t("detailVersion")} value={project.version} />

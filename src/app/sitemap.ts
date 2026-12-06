@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getProjectsData } from "@/lib/data";
+import { getProjectIds } from "@/lib/data";
 import { siteUrl } from "@/lib/seo";
 
 // Built once at deploy time, served from the CDN like the pages.
@@ -28,12 +28,12 @@ function entries(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getProjectsData();
+  const projectIds = await getProjectIds();
   return [
     ...entries("", "weekly", 1),
     ...entries("/about", "monthly", 0.9),
     ...entries("/uses", "monthly", 0.6),
-    ...projects.flatMap((p) => entries(`/projects/${p.id}`, "monthly", 0.8)),
+    ...projectIds.flatMap((id) => entries(`/projects/${id}`, "monthly", 0.8)),
     ...entries("/privacy", "yearly", 0.2),
   ];
 }

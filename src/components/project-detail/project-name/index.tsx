@@ -1,9 +1,7 @@
 import { Section } from "@/components/project-detail/section";
-import { createTranslator } from "@/utils/translate";
 import type { ProjectNameProps } from "./props";
 
-export function ProjectName({ god, name, locale, t }: ProjectNameProps) {
-  const tr = createTranslator(locale);
+export function ProjectName({ god, name, t }: ProjectNameProps) {
   const rows = [
     {
       label: t("nameGod"),
@@ -14,8 +12,8 @@ export function ProjectName({ god, name, locale, t }: ProjectNameProps) {
         </>
       ),
     },
-    { label: t("nameDomain"), value: tr(god, "domain") ?? god.domainEn },
-    { label: t("nameWhy"), value: tr(god, "why") ?? god.whyEn },
+    { label: t("nameDomain"), value: god.domain },
+    { label: t("nameWhy"), value: god.why },
   ];
 
   return (

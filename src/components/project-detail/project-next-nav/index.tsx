@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import type { ProjectNextNavProps } from "./props";
 
-export function ProjectNextNav({ nextRaw, tr, t }: ProjectNextNavProps) {
+export function ProjectNextNav({ next, t }: ProjectNextNavProps) {
   return (
     <nav
       className="mt-6 mb-20 pt-8 border-t flex flex-wrap items-baseline justify-between gap-4"
@@ -14,9 +14,9 @@ export function ProjectNextNav({ nextRaw, tr, t }: ProjectNextNavProps) {
       >
         {t("backToHome")}
       </Link>
-      {nextRaw && (
+      {next && (
         <Link
-          href={`/projects/${nextRaw.id}`}
+          href={`/projects/${next.id}`}
           className="group text-right no-underline"
           style={{ color: "inherit" }}
         >
@@ -30,7 +30,7 @@ export function ProjectNextNav({ nextRaw, tr, t }: ProjectNextNavProps) {
             className="text-[length:var(--fs-5)] font-semibold tracking-[var(--tracking-title)] underline-offset-4 decoration-1 group-hover:underline"
             style={{ color: "var(--text-p-0)" }}
           >
-            {tr(nextRaw, "name") ?? nextRaw.nameEn}
+            {next.name}
           </span>
         </Link>
       )}

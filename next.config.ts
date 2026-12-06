@@ -21,6 +21,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Automatic memoisation; removes the need for manual useMemo/useCallback.
+  reactCompiler: true,
   async redirects() {
     // The contact page was removed; the email now sits in the home hero.
     return [
@@ -60,10 +62,6 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value: csp,
-          },
-          {
-            key: "X-XSS-Protection",
-            value: "1; mode=block",
           },
           {
             key: "Cross-Origin-Opener-Policy",

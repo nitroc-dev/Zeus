@@ -5,14 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # Start dev server with Turbopack
-npm run build      # Production build
-npm run lint       # Check with Biome
-npm run lint:fix   # Auto-fix lint issues
-npm run format     # Format with Biome
+pnpm dev           # Start dev server (Turbopack is the default in Next 16)
+pnpm build         # Production build (also type-checks)
+pnpm test:e2e      # Playwright smoke tests; needs `pnpm build` first
+pnpm lint          # Check with Biome
+pnpm lint:fix      # Auto-fix lint issues
+pnpm format        # Format with Biome
 ```
 
-There are no tests in this project. Husky + lint-staged run `biome check --write` on staged files before each commit; CI (`.github/workflows/ci.yml`) runs lint and build on every push and PR.
+The package manager is **pnpm** (pinned in `package.json` `packageManager`); Node 24 (`.nvmrc`). Husky + lint-staged run `biome check --write` on staged files before each commit; CI (`.github/workflows/ci.yml`) runs lint, build and the smoke tests on every push and PR. Dependabot opens grouped weekly dependency PRs.
+
+The only tests are the smoke tests in `e2e/`: every page renders in the right language without console errors (this catches CSP breaks), the `/en` and `/contact` redirects, security headers, 404s and preview images. Update them when routes or redirects change.
 
 ## Architecture
 
@@ -20,27 +23,28 @@ This is a **Next.js 16 portfolio** (project name: Zeus) for a full-stack develop
 
 ### Internationalization (i18n)
 
-The app uses `next-intl` with two locales: `en` (default) and `fr`. All routes are prefixed with the locale (`/en/...`, `/fr/...`). The middleware in [src/proxy.ts](src/proxy.ts) handles locale detection and routing.
+The app uses `next-intl` with two locales: `en` (default) and `fr`. English is served without a prefix (`/`, `/uses`) and French under `/fr/...`; `/en/...` URLs permanently redirect to the unprefixed ones (see `next.config.ts`). The proxy in [src/proxy.ts](src/proxy.ts) handles locale detection and routing.
 
 - Routing config: [src/i18n/routing.ts](src/i18n/routing.ts)
 - Translation files: [messages/en.json](messages/en.json) and [messages/fr.json](messages/fr.json)
-- All user-facing strings must have entries in both locale files
+- All user-facing strings must have entries in both locale files. Keys are type-checked against `en.json` ([src/i18n/types.d.ts](src/i18n/types.d.ts)), and [src/i18n/messages-parity.ts](src/i18n/messages-parity.ts) fails the build if `en.json` and `fr.json` keys differ
 
 ### Data Layer
 
-Content (projects, skills, experiences, uses) lives in [src/data/static-data.ts](src/data/static-data.ts). There are two versions of each dataset:
-- **Localized functions** (`getLocalizedProjects`, `getLocalizedSkills`, `getLocalizedExperiences`) - accept a `t()` translator and are the **preferred approach**
-- **Hardcoded exports** (`projects`, `skills`, `experiences`) - legacy, kept for reference only
+Content lives in [src/content/](src/content/): one file per project in `projects/` (order set in `projects/index.ts`), plus `skills.ts`, `experiences.ts` and `uses.ts`. Every object that carries text is `Localized<Shared, Text>` (see [src/types/index.ts](src/types/index.ts)): shared fields at the top, then `en: {...}` and `fr: {...}` blocks of the same type, so a missing French field fails the build. Nested text (a project's `god`, `techStack` items, uses items) follows the same rule.
 
-When adding new content, use the localized functions and add the corresponding keys to both `messages/en.json` and `messages/fr.json`.
+Pages read content only through the getters in [src/lib/data.ts](src/lib/data.ts) (`getProjects(locale)`, `getProject(id, locale)`, `getSkills`, `getExperiences`, `getUses`), which return it already resolved for the locale via `localize()` ([src/lib/localize.ts](src/lib/localize.ts)). Components read plain fields (`project.name`, `god.why`) and never pick a language themselves. A project's `content` field holds an optional Markdown case study.
+
+UI strings (not content) go in `messages/en.json` and `messages/fr.json`.
 
 ### Page Structure
 
 - `src/app/layout.tsx` - root layout (metadata only, passes through children)
 - `src/app/[locale]/layout.tsx` - locale layout with `NextIntlClientProvider`, `Header`, `Footer`, `Analytics`, `SpeedInsights`
-- `src/app/[locale]/page.tsx` - home page composing all sections with Framer Motion scroll animations
-- `src/app/[locale]/projects/page.tsx` - standalone projects page
-- `src/app/[locale]/privacy/page.tsx` - privacy policy
+- `src/app/[locale]/page.tsx` - home page composing the sections
+- `src/app/[locale]/projects/[id]/page.tsx` - project detail page (there is no projects index page)
+- `src/app/[locale]/about/page.tsx`, `uses/page.tsx`, `privacy/page.tsx` - static pages
+- Each route has an `opengraph-image.tsx` that generates its preview image
 
 ### Components
 

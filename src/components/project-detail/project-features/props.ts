@@ -1,6 +1,6 @@
-import type { getTranslations } from "next-intl/server";
+import type { ProjectsTranslator } from "@/types";
 
 export interface ProjectFeaturesProps {
   highlights: string[];
-  t: Awaited<ReturnType<typeof getTranslations>>;
+  t: ProjectsTranslator;
 }

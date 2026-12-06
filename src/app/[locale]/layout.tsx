@@ -14,9 +14,8 @@ import { Footer } from "@/components/navigation/footer";
 import { Header } from "@/components/navigation/header";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { routing } from "@/i18n/routing";
-import { getProjectsData } from "@/lib/data";
+import { getProjects } from "@/lib/data";
 import { buildAlternates, ogLocale, siteUrl } from "@/lib/seo";
-import { createTranslator } from "@/utils/translate";
 import "../globals.css";
 
 // Only the Latin file is preloaded. The CSS still declares every Inter
@@ -175,9 +174,8 @@ export default async function LocaleLayout({
     getMessages(),
     getTranslations("nav"),
     getTranslations("palette"),
-    getProjectsData(),
+    getProjects(locale),
   ]);
-  const tr = createTranslator(locale);
   const paletteItems = [
     { id: "home", label: tNav("home"), hint: tPalette("page"), href: "/" },
     {
@@ -189,7 +187,7 @@ export default async function LocaleLayout({
     { id: "uses", label: tNav("uses"), hint: tPalette("page"), href: "/uses" },
     ...projects.map((p) => ({
       id: `project-${p.id}`,
-      label: tr(p, "name") ?? p.nameEn,
+      label: p.name,
       hint: tPalette("project"),
       href: `/projects/${p.id}`,
       god: p.god?.id,

@@ -1,14 +1,13 @@
 import { Section } from "@/components/project-detail/section";
 import type { ProjectStackProps } from "./props";
 
-export function ProjectStack({ stackItems, locale, t }: ProjectStackProps) {
+export function ProjectStack({ stackItems, t }: ProjectStackProps) {
   if (stackItems.length === 0) return null;
   return (
     <Section title={t("buildTitle")}>
       <dl className="m-0 space-y-5">
         {stackItems.map((item) => {
-          const reason =
-            (locale === "fr" ? item.reasonFr : item.reasonEn) || null;
+          const reason = item.reason || null;
           return (
             <div
               key={item.name}

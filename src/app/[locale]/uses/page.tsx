@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getUsesData } from "@/lib/data";
+import { getUses } from "@/lib/data";
 import { buildAlternates, siteUrl } from "@/lib/seo";
-import { createTranslator } from "@/utils/translate";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -29,11 +28,10 @@ export async function generateMetadata({
 export default async function UsesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [tr, t] = await Promise.all([
-    Promise.resolve(createTranslator(locale)),
+  const [t, usesData] = await Promise.all([
     getTranslations("uses"),
+    getUses(locale),
   ]);
-  const usesData = await getUsesData();
 
   return (
     <main className="relative overflow-hidden page-bg">
@@ -63,7 +61,6 @@ export default async function UsesPage({ params }: PageProps) {
         </section>
 
         {usesData.map((section) => {
-          const title = tr(section, "title") ?? section.titleEn;
           return (
             <section
               key={section.id}
@@ -74,7 +71,7 @@ export default async function UsesPage({ params }: PageProps) {
                 className="text-[length:var(--fs-4)] font-semibold tracking-[var(--tracking-title)] m-0"
                 style={{ color: "var(--text-p-0)" }}
               >
-                {title}
+                {section.title}
               </h2>
               <dl className="m-0">
                 {section.items.map((item) => (
@@ -87,20 +84,20 @@ export default async function UsesPage({ params }: PageProps) {
                         className="block text-[length:var(--fs-3)] font-medium"
                         style={{ color: "var(--text-p-0)" }}
                       >
-                        {tr(item, "name") ?? item.name}
+                        {item.name}
                       </span>
                       <span
                         className="block text-[length:var(--fs-2)]"
                         style={{ color: "var(--text-p-2)" }}
                       >
-                        {tr(item, "sub") ?? item.sub}
+                        {item.sub}
                       </span>
                     </dt>
                     <dd
                       className="m-0 text-[length:var(--fs-3)] leading-[1.6] max-w-[60ch]"
                       style={{ color: "var(--text-p-1)" }}
                     >
-                      {tr(item, "why") ?? item.whyEn}
+                      {item.why}
                     </dd>
                   </div>
                 ))}
