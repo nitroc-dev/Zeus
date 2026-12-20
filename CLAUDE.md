@@ -65,6 +65,7 @@ component-name/
 ```
 
 Rules:
+
 - Always **named exports** — never `export default`
 - `props.ts` is only created when the component receives props from a caller; zero-prop components (server components that fetch their own data, layout wrappers) omit it
 - `ui/` is the only exception: it keeps flat `.tsx` files
