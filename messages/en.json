@@ -47,7 +47,7 @@
     "location": "Brussels, Belgium",
     "contactMe": "Email me",
     "bio": "I'm a software engineer based in Brussels, Belgium. I build web and mobile products end to end, from the data model to the App Store release. At Eachstapp, a Brussels product agency, I work on a B2B SaaS used by 7 mediation services, React Native apps in sports and travel, and the C#/.NET APIs behind them. I studied business computing at Institut Paul Lambin (Haute École Léonard de Vinci).",
-    "bio2": "Outside of work I build my own tools, mostly desktop apps and homelab software, and run a small homelab: a TrueNAS server and two Raspberry Pis in a 10-inch rack. Every project is named after a Greek god.",
+    "bio2": "Outside of work I build my own tools, mostly desktop apps and homelab software, and run a small homelab: a TrueNAS server and a Raspberry Pi in a 10-inch rack. Every project is named after a Greek god.",
     "languagesTitle": "Languages",
     "french": "French",
     "frenchLevel": "Native",
@@ -130,7 +130,7 @@
     "readingSublabel": "O'Reilly",
     "learningValue": "Rust",
     "homelabLabel": "Homelab",
-    "homelabValue": "TrueNAS SCALE, Traefik, two Raspberry Pis",
+    "homelabValue": "TrueNAS SCALE, Traefik, Raspberry Pi 5",
     "homelabSub": "in a 3D-printed 10\" rack"
   },
   "privacy": {

@@ -240,12 +240,12 @@ export const usesSections: UseSectionSource[] = [
     items: [
       {
         en: {
-          name: "NITROC-SERVER",
+          name: "Home server",
           sub: "TrueNAS SCALE",
           why: "Main home server on TrueNAS SCALE with a ZFS pool for storage and containerised services.",
         },
         fr: {
-          name: "NITROC-SERVER",
+          name: "Serveur maison",
           sub: "TrueNAS SCALE",
           why: "Serveur principal sous TrueNAS SCALE avec un pool ZFS pour le stockage et les services conteneurisés.",
         },
@@ -264,14 +264,14 @@ export const usesSections: UseSectionSource[] = [
       },
       {
         en: {
-          name: "Raspberry Pi 5 & 4B",
+          name: "Raspberry Pi 5",
           sub: "Network services",
-          why: "Small always-on boxes for network services like AdGuard.",
+          why: "Small always-on box for network services like AdGuard.",
         },
         fr: {
-          name: "Raspberry Pi 5 & 4B",
+          name: "Raspberry Pi 5",
           sub: "Services réseau",
-          why: "Petites machines toujours allumées pour les services réseau comme AdGuard.",
+          why: "Petite machine toujours allumée pour les services réseau comme AdGuard.",
         },
       },
       {
@@ -290,12 +290,12 @@ export const usesSections: UseSectionSource[] = [
         en: {
           name: "2.5GbE PoE+ switch",
           sub: "Network",
-          why: "Unmanaged 5-port 2.5Gb switch with PoE+ for the Pis.",
+          why: "Unmanaged 5-port 2.5Gb switch with PoE+ for the Pi.",
         },
         fr: {
           name: "Switch 2,5GbE PoE+",
           sub: "Réseau",
-          why: "Switch non managé 5 ports 2,5 Gb avec PoE+ pour les Pi.",
+          why: "Switch non managé 5 ports 2,5 Gb avec PoE+ pour le Pi.",
         },
       },
     ],
