@@ -9,6 +9,9 @@ const pages = [
   { path: "/privacy", lang: "en" },
   { path: "/projects/zeus", lang: "en" },
   { path: "/fr/projects/helios", lang: "fr" },
+  { path: "/projects/iris", lang: "en" },
+  { path: "/projects/hecate", lang: "en" },
+  { path: "/fr/projects/hecate", lang: "fr" },
 ];
 
 for (const { path, lang } of pages) {
@@ -69,6 +72,13 @@ test("security headers are set", async ({ request }) => {
 test("unknown page returns 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
   expect(response?.status()).toBe(404);
+});
+
+test("a removed project returns 404", async ({ page }) => {
+  for (const path of ["/projects/selene", "/fr/projects/selene"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+  }
 });
 
 test("English preview image is served, not redirected", async ({ request }) => {

@@ -22,7 +22,8 @@ const C = {
 const GODS: { id: GodId; name: string }[] = [
   { id: "zeus", name: "Zeus" },
   { id: "helios", name: "Helios" },
-  { id: "selene", name: "Selene" },
+  { id: "iris", name: "Iris" },
+  { id: "hecate", name: "Hecate" },
 ];
 
 let fontsPromise: Promise<{ regular: Buffer; semibold: Buffer }> | null = null;

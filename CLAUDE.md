@@ -51,7 +51,7 @@ UI strings (not content) go in `messages/en.json` and `messages/fr.json`.
 - `src/components/sections/` - page sections (Hero, Projects, Currently). There is no contact page: the email lives in the hero facts and `/contact` redirects to `/`
 - `src/components/navigation/` - Header, Footer
 - `src/components/project-detail/` - sub-components for the project detail page
-- `src/components/god-emblem/` - line SVG mark per project god (bolt, sun, crescent), keyed by `Project.god.id`. Every project is named after a Greek god; its `god` field (Greek name, domain, why) feeds the emblem, the "The name" section and the jump menu
+- `src/components/god-emblem/` - line SVG mark per project god (bolt, sun, rainbow, key), keyed by `Project.god.id`. Every project is named after a Greek god; its `god` field (Greek name, domain, why) feeds the emblem, the "The name" section and the jump menu
 - `src/components/ui/` - small shared primitives (scroll-to-top) — flat files, intentional exception to folder convention
 
 #### Component folder convention
