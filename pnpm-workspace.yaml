@@ -1,5 +1,5 @@
-ignoredBuiltDependencies:
-  - "@parcel/watcher"
-  - "@swc/core"
-  - "@tailwindcss/oxide"
-  - sharp
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  "@tailwindcss/oxide": false
+  sharp: false
