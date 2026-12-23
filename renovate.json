@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Brussels",
+  "schedule": ["* 0-7 * * 6"],
+  "minimumReleaseAge": "7 days",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Low risk: development tools and types. Merged by Renovate once CI is green.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "dev dependencies",
+      "automerge": true
+    },
+    {
+      "description": "Low risk: GitHub Actions, never a major.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions",
+      "automerge": true
+    },
+    {
+      "description": "Shipped to the live site, so merged by hand.",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "site dependencies",
+      "automerge": false
+    },
+    {
+      "description": "Built into the site's output even though they are dev dependencies.",
+      "matchPackageNames": [
+        "tailwindcss",
+        "@tailwindcss/**",
+        "babel-plugin-react-compiler"
+      ],
+      "groupName": "site dependencies",
+      "automerge": false
+    }
+  ]
+}
