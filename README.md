@@ -41,7 +41,7 @@ Check out the live version: [https://nitroc.xyz](https://nitroc.xyz)
 Ensure you have the following installed:
 
 - Node.js 24 (see `.nvmrc`)
-- pnpm 10 (`corepack enable` picks the version pinned in `package.json`)
+- pnpm 12 (`corepack enable` picks the version pinned in `package.json`)
 - Git
 
 #### Setup
