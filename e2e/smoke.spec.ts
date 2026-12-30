@@ -52,6 +52,9 @@ const redirects = [
   { from: "/en/about", to: "/about" },
   { from: "/contact", to: "/" },
   { from: "/fr/contact", to: "/fr" },
+  // Selene was removed from the site but Google had it indexed.
+  { from: "/projects/selene", to: "/" },
+  { from: "/fr/projects/selene", to: "/fr" },
 ];
 
 for (const { from, to } of redirects) {
@@ -74,10 +77,20 @@ test("unknown page returns 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("a removed project returns 404", async ({ page }) => {
-  for (const path of ["/projects/selene", "/fr/projects/selene"]) {
+test("an unknown project returns 404", async ({ page }) => {
+  for (const path of ["/projects/nope", "/fr/projects/nope"]) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
+  }
+});
+
+test("the sitemap is served at both addresses", async ({ request }) => {
+  for (const path of ["/sitemap.xml", "/sitemap-pages.xml"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain(
+      "<loc>https://nitroc.xyz/about</loc>",
+    );
   }
 });
 

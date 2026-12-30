@@ -23,12 +23,23 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Automatic memoisation; removes the need for manual useMemo/useCallback.
   reactCompiler: true,
+  async rewrites() {
+    // A second address for the sitemap. Search Console has been stuck on
+    // "Couldn't fetch" for /sitemap.xml since November while Google's live
+    // test reads it fine; the same file under a new URL gets a fresh fetch.
+    return [{ source: "/sitemap-pages.xml", destination: "/sitemap.xml" }];
+  },
   async redirects() {
     // The contact page was removed; the email now sits in the home hero.
     return [
       { source: "/contact", destination: "/", permanent: true },
       { source: "/fr/contact", destination: "/fr", permanent: true },
       { source: "/en/contact", destination: "/", permanent: true },
+      // Selene was removed from the site; Google still had both pages
+      // indexed, so send them to the home page instead of a 404.
+      { source: "/projects/selene", destination: "/", permanent: true },
+      { source: "/fr/projects/selene", destination: "/fr", permanent: true },
+      { source: "/en/projects/selene", destination: "/", permanent: true },
       // English is served without a prefix; make /en URLs a permanent
       // redirect so Google consolidates them instead of seeing duplicates.
       { source: "/en", destination: "/", permanent: true },
